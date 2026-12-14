@@ -1,0 +1,4 @@
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Node {int value;struct Node *next;} Node;
+int main(void) {Node *head=NULL;int ch,x;for(;;){puts("1 Insert at end  2 Delete value  3 Reverse  4 Display  0 Exit");if(scanf("%d",&ch)!=1)break;if(!ch)break;if(ch==1){printf("Value: ");if(scanf("%d",&x)!=1)break;Node*n=malloc(sizeof *n);if(!n){perror("malloc");return 1;}n->value=x;n->next=NULL;if(!head)head=n;else{Node*p=head;while(p->next)p=p->next;p->next=n;}}else if(ch==2){printf("Value: ");if(scanf("%d",&x)!=1)break;Node **p=&head;while(*p&&(*p)->value!=x)p=&(*p)->next;if(*p){Node*t=*p;*p=t->next;free(t);}else puts("Not found");}else if(ch==3){Node*prev=NULL,*cur=head;while(cur){Node*next=cur->next;cur->next=prev;prev=cur;cur=next;}head=prev;}else if(ch==4){for(Node*p=head;p;p=p->next)printf("%d -> ",p->value);puts("NULL");}else puts("Invalid choice");}while(head){Node*t=head;head=head->next;free(t);}return 0;}
